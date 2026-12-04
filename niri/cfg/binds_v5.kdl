@@ -1,0 +1,26 @@
+binds {
+
+   // Noctalia Binds
+    Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Alt+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+Period { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Comma { spawn-sh "noctalia msg settings-open"; }
+
+    Mod+Escape { spawn-sh "noctalia msg panel-toggle session";}
+    Mod+Ctrl+L { spawn-sh "noctalia msg session lock"; }
+
+    // Noctalia Plugins
+    //Mod+C { spawn-sh "qs" "-c" "noctalia-shell" "ipc" "call" "plugin:screen-toolkit" "colorPicker";  }
+    //Mod+O { spawn-sh "qs" "-c" "noctalia-shell" "ipc" "call" "plugin:screen-toolkit" "ocr";  }
+    //Mod5+R { spawn-sh "qs" "-c" "noctalia-shell" "ipc" "call" "plugin:screen-toolkit" "record";  }
+    //Mod+Shift+Alt+R { spawn-sh "qs" "-c" "noctalia-shell" "ipc" "call" "plugin:screen-toolkit" "recordMp4";  }
+
+    // Audio & Brightness
+    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
+
+}

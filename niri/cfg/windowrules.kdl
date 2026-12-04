@@ -1,0 +1,167 @@
+// window-rule {
+//  match is-floating=false
+//  open-maximized-to-edges true
+// }
+//
+//
+window-rule {
+  match app-id="Desktop Companion"
+  draw-border-with-background false
+  open-floating true
+  default-floating-position x=24 y=24 relative-to="bottom-right"
+  focus-ring {
+    off 
+  }
+  border {
+    off 
+  }
+}
+window-rule {
+  match app-id="firefox"
+  draw-border-with-background false
+  background-effect {
+    blur true
+    xray true
+  }
+}
+
+window-rule {
+    match app-id="huiontablet"
+    open-on-workspace "scratch"
+    open-focused false
+}
+
+// Disable xray on Noctalia shell surfaces for a more realistic blur
+window-rule {
+    match app-id="Logseq"
+    draw-border-with-background false
+    background-effect{
+      blur true
+      xray true
+    }
+    opacity 1.00
+}
+
+window-rule {
+  match title="Guild Wars 2"
+  match app-id="gw2-64.exe"
+  draw-border-with-background false
+  border {
+    width 0
+  }
+  focus-ring {
+    width 0
+  }
+}
+window-rule {
+  match app-id="flameshot"
+  open-fullscreen false
+  open-floating true
+}
+
+// A sobreposição de captura (`flameshot gui`) precisa cobrir a tela inteira:
+// flutuante, ela abria com 1322x722 e a seleção saía no tamanho errado.
+// Vem depois da regra acima para sobrescrevê-la só nessa janela; as outras
+// (configuração, imagens fixadas) continuam flutuantes.
+window-rule {
+  match app-id="flameshot" title="^flameshot$"
+  open-floating false
+  open-fullscreen true
+}
+
+window-rule {
+  match app-id="dev.zed.Zed"
+  match app-id="zed"
+  match app-id=r#"zen"#
+  match app-id="zen-bin"
+  match app-id="zen-browser-bin"
+  match app-id="io.github.lgse.Strata"
+  match app-id="zapfast"
+  match app-id=r#"^com\.system76\."#
+  match app-id=r#"^dev.noctalia\."#
+  match app-id=r#"^md\.obsidian\.Obsidian$"#
+  draw-border-with-background false
+  //match app-id="floorp"
+    // Forces Niri to clip to geometry correctly and allows transparency
+    background-effect {
+      blur true 
+      xray true
+    }
+}
+window-rule {
+    match title="^DevTools"
+    match title="^Developer Tools"
+    default-column-width { proportion 0.3; }
+    open-floating true
+    default-floating-position x=4 y=4 relative-to="bottom-right"
+}
+window-rule {
+    match app-id=r#"^org\.gnome\."#
+    draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+window-rule {
+    match app-id=r#"^gnome-control-center$"#
+    match app-id=r#"^pavucontrol$"#
+    match app-id=r#"^nm-connection-editor$"#
+    default-column-width { proportion 0.5; }
+    open-floating false
+}
+window-rule {
+    match app-id=r#"^gnome-calculator$"#
+    match app-id=r#"^galculator$"#
+    match app-id=r#"^blueman-manager$"#
+    match app-id=r#"^org\.gnome\.Nautilus$"#
+    //match app-id=r#"^steam$"#
+    match app-id=r#"^xdg-desktop-portal$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    match app-id="Alacritty"
+    match app-id="com.mitchellh.ghostty"
+    match app-id="kitty"
+    draw-border-with-background false
+    background-effect{
+      blur true
+      xray true
+    }
+}
+window-rule {
+  match app-id="steam"
+  //match title="^Friends List^"
+  //match title="^chat^"
+  exclude title="Steam"
+  open-floating true
+}
+window-rule {
+    match title="^Picture in picture$"
+    match app-id="zoom"
+    open-floating true
+    default-floating-position x=4 y=4 relative-to="bottom-right"
+    opacity 1.0
+}
+window-rule { //global rule
+    geometry-corner-radius 5 
+    clip-to-geometry true
+}
+window-rule {
+    match title="Calculator"
+    open-floating true
+}
+
+
+window-rule {
+  match app-id="floorp"
+  draw-border-with-background false
+  background-effect {
+    blur true
+  }
+}
+
+window-rule {
+  match title="Battle.net"
+  match title="World of Warcraft"
+  open-floating false 
+}

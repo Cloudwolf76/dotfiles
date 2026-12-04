@@ -1,0 +1,8 @@
+#!/bin/bash
+# Obsidian with a transparent window (see app/main.js). Same as /usr/bin/obsidian
+# but starts the shim app, which loads /usr/lib/obsidian/app.asar itself.
+OBSIDIAN_USER_FLAGS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/user-flags.conf"
+if [[ -f "${OBSIDIAN_USER_FLAGS_FILE}" ]]; then
+   OBSIDIAN_USER_FLAGS=$(grep -v '^#' "$OBSIDIAN_USER_FLAGS_FILE")
+fi
+exec electron43 "$HOME/.local/share/obsidian-glass/app" $OBSIDIAN_USER_FLAGS "$@"

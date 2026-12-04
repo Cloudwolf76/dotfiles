@@ -41,6 +41,7 @@ transform = "normal"
 
 [output.HDMI-A-1]
 mode = "1920x1080@60"
+position = [0, -1080]
 scale = 1.0
 transform = "normal"
 
@@ -61,12 +62,20 @@ offset_y = 4
 
 # niri: background-effect { noise 0.06; saturation 1.2; }
 [appearance.blur]
-noise = 0.06
+radius = 6
+passes = 3
+noise = 0
 saturation = 1.2
-
 [colors]
 # niri: global window-rule shadow color
 shadow = "#0000009a"
+
+[overview]
+# 1. Stop mirroring the wallpaper inside each individual workspace rectangle
+workspace_wallpaper = false
+[colors.overview]
+# 2. Make the fallback workspace rectangle color completely transparent (#RRGGBBAA)
+workspace_background = "#00000000"
 # ==============================================================================
 # Animation 
 [animation]
@@ -88,7 +97,7 @@ scale = 0.8
 
 [animation.windows_move]
 enabled = true
-curve = "spring:1,200"
+curve = "spring:1,1500"
 
 [animation.windows_resize]
 enabled = true
@@ -112,7 +121,7 @@ workspace_curve = "spring:1,1000"
 enabled = true
 curve = "spring:1,800"
 dim = 0.8
-blur = false
+blur = true
 
 [animation.dialogs]
 enabled = true
@@ -141,8 +150,11 @@ follows_mouse = "sloppy"
 follows_mouse_max_scroll = 50.0
 
 [input.tablet]
-map_to_output = "HDMI-A-1"
-calibration_matrix = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+enabled = true
+# map_to_output = "HDMI-A-1"
+# calibration_matrix = [0.5843, 0.0, 0.0, 0.0, 1.0, 0.0]
+# map_to_focused_output = false
+# map_to_focused_window = false
 
 [input.cursor]
 theme = "Breeze_Light"
@@ -169,6 +181,7 @@ default_extent_fraction = 1.0
 # niri: hot-corners {} (top-left opens the overview)
 [hot_corners.top_left]
 enabled = true
+delay_ms = 50
 action = "overview-open"
 
 # ==============================================================================
@@ -371,7 +384,13 @@ default_position = { x = 4, y = 4, anchor = "bottom_right" }
 
 # Blur over live content (niri: background-effect { blur true; xray false; })
 [[window_rule]]
-match.app_id = ["^firefox$", "^kitty$", "^io\\.github\\.lgse\\.Strata$", "^dev\\.noctalia\\.luciole$"]
+match.app_id = [
+  "^firefox$",
+  "^kitty$",
+  "^io\\.github\\.lgse\\.Strata$",
+  "^dev\\.noctalia\\.luciole$",
+  "^md\\.obsidian\\.Obsidian$",
+]
 blur = true
 blur_optimized = false
 
@@ -433,7 +452,11 @@ default_fullscreen = false
 default_maximize_to_edges = false
 
 [[window_rule]]
-match.app_id = ["^gnome-control-center$", "^pavucontrol$", "^nm-connection-editor$"]
+match.app_id = [
+  "^gnome-control-center$",
+  "^pavucontrol$",
+  "^nm-connection-editor$",
+]
 default_floating = false
 default_scrolling_extent = 0.5
 
@@ -459,6 +482,9 @@ default_floating = true
 match.app_id = "^dev\\.noctalia\\.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
+# Translucent settings window: blur what's behind it, like the panels
+blur = true
+blur_optimized = false
 
 [[window_rule]]
 match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"

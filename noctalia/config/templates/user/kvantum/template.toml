@@ -1,0 +1,9 @@
+[template]
+id = "kvantum-dynamic"
+name = "Kvantum Dynamic Theme"
+category = "system"
+
+[[outputs]]
+input_path = "theme.kvconfig.tmpl"
+output_path = "/home/cloudwolf/.config/Kvantum/NoctaliaDynamic/NoctaliaDynamic.kvconfig"
+post_hook = "kvantummanager --set NoctaliaDynamic"

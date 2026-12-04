@@ -1,20 +1,36 @@
-/* The Noctalia theme makes only the window background translucent. These
-   containers paint their own background over it, which stacks into a
-   near-solid color, so they are cleared to show the window's single
-   translucent layer. Popovers, menus and dialogs keep their solid surface. */
+/* Strata user stylesheet: uniform translucent window.
+ *
+ * The Noctalia user template (~/.config/noctalia/templates/user/strata/strata.toml)
+ * gives background/surface 0.65 alpha (a6). Strata repaints that same colour on
+ * every nested container (window > sidebar-shell > sidebar-scroll > viewport >
+ * sidebar, window > columns > directory-column > scrolledwindow > listview …),
+ * so the alpha stacked up to ~0.99. Only `window` paints the background; the
+ * containers below are cleared so it shows through once.
+ * Colours still come from the theme (@strata_*), so this file is static. */
 
-/* Title bar and tabs */
+/* Header, tabs, footer */
 headerbar,
-.tab-strip,
 .mode-pane-header,
+.tab-strip,
+.shortcut-footer {
+  background: transparent;
+}
+
+/* Breadcrumb overflow fades would draw dark surface bands on a clear header */
+.breadcrumb-fade-left,
+.breadcrumb-fade-right {
+  background: none;
+}
 
 /* Sidebar */
-.sidebar,
 .sidebar-shell,
 .sidebar-scroll,
 .sidebar-scroll viewport,
+.sidebar {
+  background: transparent;
+}
 
-/* Columns view */
+/* Column view, list and grid views */
 .columns,
 .directory-column,
 .directory-column scrolledwindow,
@@ -23,18 +39,10 @@ headerbar,
 .column-filter,
 .file-list,
 .mode-scroll scrollbar.horizontal,
-.mode-scroll scrollbar.horizontal > range > trough,
-
-/* List and icons views */
-.list-pane,
-.list-headings,
-.mode-list,
-.mode-list viewport,
-.mode-list listview,
-.icons-pane,
-.mode-icons,
-.mode-icons viewport,
-.mode-icons gridview,
+.mode-scroll scrollbar.horizontal > range > trough {
+  background: transparent;
+  background-color: transparent;
+}
 
 /* Preview pane */
 .preview-pane,
@@ -56,22 +64,49 @@ headerbar,
 .preview-table-interactive > scrolledwindow,
 .preview-table-interactive > scrolledwindow > viewport,
 .preview-document-table,
-.preview-document-table > listview,
-
-/* Footer and the file chooser's panes */
-.shortcut-footer,
-.chooser-details,
-.chooser-actions {
+.preview-document-table listview,
+.preview-document-table row,
+.preview-document-table cell,
+.preview-document-table-cell {
   background: transparent;
 }
 
-/* The focused column's header was a solid surface fill; keep it marked. */
-.active-column .column-header {
-  background: alpha(@strata_highlight, 0.45);
+/* Settings and theme catalog (drawn inside the main window) */
+.settings-dialog,
+.settings-navigation,
+.theme-catalog-container,
+.theme-catalog-scroll viewport,
+.theme-catalog-scroll .theme-icons {
+  background: transparent;
 }
 
-/* Fades drawn in the solid surface color would show as dark bands. */
-.breadcrumb-fade-left,
-.breadcrumb-fade-right {
-  background: none;
+/* Floating surfaces (context/dropdown menus, popovers, tooltips, dialogs) stay
+ * opaque for readability: same theme colour with its alpha pushed back to 1
+ * (alpha() multiplies and clamps: 0.65 x 1.6 = 1; rgb(from …) is not applied here). */
+popover > contents,
+popover.menu > contents,
+.folder-context-popover contents,
+text > popover.menu > contents,
+textview > popover.menu > contents,
+.column-popover contents,
+dropdown.form-control popover > contents,
+dropdown.form-control popover listview,
+.font-choice-list,
+.appearance-popover contents,
+.breadcrumb-popover contents,
+.path-completion-popover contents,
+.shortcut-popover > contents,
+.shortcut-reference-panel,
+.customize-emoji-chooser contents,
+colorchooser box.osd.popover,
+.peek-popover,
+.search-dialog,
+.search-results-scroll,
+.action-dialog,
+.overlay-notice,
+.file-operation-card,
+.open-argument-connecting,
+tooltip,
+tooltip > box {
+  background: alpha(@strata_surface, 1.6);
 }

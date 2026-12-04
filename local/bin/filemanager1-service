@@ -1,0 +1,5 @@
+#!/bin/sh
+# org.freedesktop.FileManager1 provider: luciole, then strata, then nautilus.
+if [ -x /usr/bin/luciole ]; then exec /usr/bin/luciole --file-manager-service; fi
+if [ -x "$HOME/.local/bin/strata" ]; then exec "$HOME/.local/bin/strata" --gapplication-service; fi
+exec /usr/bin/nautilus --gapplication-service

@@ -1,0 +1,47 @@
+# Noctalia v5 user templates (rendered on every palette change)
+
+# Dark Reader: Settings > Advanced > Import Settings
+[theme.templates.user.darkreader]
+input_path = "/home/cloudwolf/.config/noctalia/templates/darkreader.json"
+output_path = "/home/cloudwolf/.config/darkreader/noctalia-darkreader.json"
+
+[theme.templates.user.kvantum]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/kvantum/theme.kvconfig.tmpl"
+output_path = "/home/cloudwolf/.config/Kvantum/NoctaliaDynamic/NoctaliaDynamic.kvconfig"
+
+# Firefox: tint colour for userChrome.css (imported at its top)
+[theme.templates.user.firefox-tint]
+input_path = "/home/cloudwolf/.config/noctalia/templates/firefox-tint.css"
+output_path = "/home/cloudwolf/.mozilla/firefox/60AcnHo4.Profile 1/chrome/noctalia-tint.css"
+
+# Kvantum draws selections/buttons/focus from the SVG, not from [GeneralColors]
+[theme.templates.user.kvantum-svg]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/kvantum/theme.svg.tmpl"
+output_path = "/home/cloudwolf/.config/Kvantum/NoctaliaDynamic/NoctaliaDynamic.svg"
+
+# Folder icons: recolour Slot-Spectrum-Dark-Icons' ColorScheme-Highlight to the
+# accent (primary) for GTK apps that don't recolour it themselves (Luciole…)
+[theme.templates.user.icon-accent]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/icon-accent/accent"
+output_path = "/home/cloudwolf/.cache/noctalia/icon-accent"
+post_hook = "bash /home/cloudwolf/.config/noctalia/scripts/icon-accent.sh"
+
+# Strata: copy of the community template, backgrounds at 0.65 opacity (a6)
+[theme.templates.user.strata]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/strata/strata.toml"
+output_path = "/home/cloudwolf/.config/strata/themes/noctalia.toml"
+
+# COSMIC (libcosmic apps): copy of the community template with frosted windows
+# at 0.65 (WINDOW_ALPHA/PANEL_ALPHA in apply.py); niri's window rule blurs them.
+[theme.templates.user.cosmic]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/cosmic/cosmic-colors"
+output_path = "/home/cloudwolf/.cache/noctalia/cosmic-palette"
+post_hook = "python3 /home/cloudwolf/.config/noctalia/templates/user/cosmic/apply.py"
+
+# Obsidian: copy of the community template. Selected file text in the accent
+# (primary), window background at 0.65 opacity, popups opaque. sync.sh copies
+# it into every vault's snippets/noctalia.css.
+[theme.templates.user.obsidian]
+input_path = "/home/cloudwolf/.config/noctalia/templates/user/obsidian/obsidian.css"
+output_path = "/home/cloudwolf/.cache/noctalia/obsidian.css"
+post_hook = "bash /home/cloudwolf/.config/noctalia/templates/user/obsidian/sync.sh"

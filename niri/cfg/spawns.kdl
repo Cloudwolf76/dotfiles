@@ -1,0 +1,17 @@
+// Spawns
+
+spawn-at-startup "noctalia"
+//spawn-at-startup "qs" "-c" "noctalia-shell"
+
+spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
+spawn-at-startup "time" "(zsh -i -c exit)"
+spawn-at-startup "bash" "-c" "XDG_MENU_PREFIX=plasma- kbuildsycoca6 --noincremental"
+// Desativado: conflita com o plugin polkit-agent do Noctalia (que já está habilitado em plugins.json)
+//spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
+
+// Live theme reload for libcosmic apps (cosmic-files/edit/term): they watch
+// ~/.config/cosmic through this daemon's D-Bus Changed signals. Noctalia's
+// "cosmic" community template rewrites the theme there on palette change.
+spawn-at-startup "cosmic-settings-daemon"
+
+

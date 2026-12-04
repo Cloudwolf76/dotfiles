@@ -1,0 +1,8 @@
+{
+  "name": "obsidian",
+  "productName": "obsidian",
+  "version": "0.0.0",
+  "main": "main.js",
+  "desktopName": "md.obsidian.Obsidian.desktop",
+  "private": true
+}
